@@ -6,10 +6,10 @@ public class BankAccount {
     private static int idGenerator = 1;
 
     public BankAccount() {
-        this.accountId = idGenerator++;
-        this.ownerName = "Unknown";
-        this.balance = 0;
-        this.withdrawalLimit = 5000;
+        accountId = idGenerator++;
+        ownerName = "Unknown";
+        balance = 0;
+        withdrawalLimit = 5000;
     }
 
     public BankAccount(String ownerName, double balance, double withdrawalLimit) {
@@ -40,13 +40,13 @@ public class BankAccount {
 
     public void setOwnerName(String value) {
         if (value != null && !value.trim().isEmpty()) {
-            this.ownerName = value.trim();
+            this.ownerName = value;
         }
     }
 
     public void setWithdrawalLimit(double value) {
         if (value > 0 && Double.isFinite(value)) {
-            this.withdrawalLimit = value;
+            withdrawalLimit = value;
         }
     }
 
@@ -55,18 +55,18 @@ public class BankAccount {
     }
 
     public boolean deposit(double amount) {
-        if (!isValidAmount(amount) || !Double.isFinite(this.balance + amount)) {
+        if (!isValidAmount(amount) || !Double.isFinite(balance + amount)) {
             return false;
         }
-        this.balance += amount;
+        balance += amount;
         return true;
     }
 
     public boolean withdraw(double amount) {
-        if (!isValidAmount(amount) || amount > this.balance || amount > this.withdrawalLimit) {
+        if (!isValidAmount(amount) || amount > balance || amount > withdrawalLimit) {
             return false;
         }
-        this.balance -= amount;
+        balance -= amount;
         return true;
     }
 

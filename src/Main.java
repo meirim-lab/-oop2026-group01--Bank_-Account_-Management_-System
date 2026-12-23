@@ -3,148 +3,103 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         BankAccount[] items = new BankAccount[3];
-
         items[0] = new BankAccount();
         items[0].setOwnerName("Sample A");
-        items[0].setWithdrawalLimit(5000);
-
         items[1] = new BankAccount("Sample B", 10000, 5000);
         items[2] = new BankAccount("Sample C", 10000, 5000);
 
-        System.out.println("Initial accounts:");
-        printAll(items);
+        for (int j = 0; j < items.length; j++) {
+            System.out.println(items[j]);
+        }
 
         Scanner scanner = new Scanner(System.in);
         int choice;
 
         do {
-            printMenu();
-            choice = readInt(scanner, "Select an option: ");
+            System.out.println("1. Display all objects");
+            System.out.println("2. deposit");
+            System.out.println("3. withdraw");
+            System.out.println("4. Check balance");
+            System.out.println("5. Change withdrawalLimit");
+            System.out.println("0. Exit");
 
-            switch (choice) {
-                case 1:
-                    printAll(items);
-                    break;
+            while (!scanner.hasNextInt()) {
+                System.out.println("Invalid input.");
+                scanner.nextLine();
+            }
+            choice = scanner.nextInt();
+            scanner.nextLine();
 
-                case 2: {
-                    BankAccount selected = findById(items, scanner);
-                    if (selected != null) {
-                        double amount = readDouble(scanner, "Enter deposit amount: ");
-                        if (selected.deposit(amount)) {
+            if (choice >= 2 && choice <= 5) {
+                while (!scanner.hasNextInt()) {
+                    System.out.println("Invalid input.");
+                    scanner.nextLine();
+                }
+                int searchId = scanner.nextInt();
+                scanner.nextLine();
+
+                BankAccount selected = null;
+                for (BankAccount item : items) {
+                    if (item.getAccountId() == searchId) {
+                        selected = item;
+                        break;
+                    }
+                }
+                if (selected == null) {
+                    System.out.println("Object not found.");
+                    continue;
+                }
+
+                switch (choice) {
+                    case 2:
+                        while (!scanner.hasNextDouble()) {
+                            System.out.println("Invalid input.");
+                            scanner.nextLine();
+                        }
+                        double depAmount = scanner.nextDouble();
+                        scanner.nextLine();
+                        if (selected.deposit(depAmount)) {
                             System.out.println("Accepted; state = " + selected.getBalance());
                         } else {
                             System.out.println("Rejected; unchanged");
                         }
-                    }
-                    break;
-                }
+                        break;
 
-                case 3: {
-                    BankAccount selected = findById(items, scanner);
-                    if (selected != null) {
-                        double amount = readDouble(scanner, "Enter withdrawal amount: ");
-                        if (selected.withdraw(amount)) {
+                    case 3:
+                        while (!scanner.hasNextDouble()) {
+                            System.out.println("Invalid input.");
+                            scanner.nextLine();
+                        }
+                        double witAmount = scanner.nextDouble();
+                        scanner.nextLine();
+                        if (selected.withdraw(witAmount)) {
                             System.out.println("Accepted; state = " + selected.getBalance());
                         } else {
                             System.out.println("Rejected; unchanged");
                         }
-                    }
-                    break;
-                }
+                        break;
 
-                case 4: {
-                    BankAccount selected = findById(items, scanner);
-                    if (selected != null) {
-                        System.out.println("Current balance: " + selected.getBalance());
-                    }
-                    break;
-                }
+                    case 4:
+                        System.out.println(selected.getBalance());
+                        break;
 
-                case 5: {
-                    BankAccount selected = findById(items, scanner);
-                    if (selected != null) {
-                        double previousLimit = selected.getWithdrawalLimit();
-                        double newLimit = readDouble(scanner, "Enter new withdrawal limit: ");
+                    case 5:
+                        while (!scanner.hasNextDouble()) {
+                            System.out.println("Invalid input.");
+                            scanner.nextLine();
+                        }
+                        double newLimit = scanner.nextDouble();
+                        scanner.nextLine();
                         selected.setWithdrawalLimit(newLimit);
-                        if (selected.getWithdrawalLimit() == previousLimit && newLimit != previousLimit) {
-                            System.out.println("Rejected; unchanged");
-                        } else {
-                            System.out.println("Updated; limit = " + selected.getWithdrawalLimit());
-                        }
-                    }
-                    break;
+                        break;
                 }
-
-                case 0:
-                    System.out.println("Exiting...");
-                    break;
-
-                default:
-                    System.out.println("Invalid option. Try again.");
-                    break;
+            } else if (choice == 1) {
+                for (int j = 0; j < items.length; j++) {
+                    System.out.println(items[j]);
+                }
             }
         } while (choice != 0);
 
         scanner.close();
     }
-
-    private static void printMenu() {
-        System.out.println("\n--- Bank Account Menu ---");
-        System.out.println("1. Display all objects");
-        System.out.println("2. Deposit");
-        System.out.println("3. Withdraw");
-        System.out.println("4. Check balance");
-        System.out.println("5. Change withdrawalLimit");
-        System.out.println("0. Exit");
-    }
-
-    private static void printAll(BankAccount[] items) {
-        for (int j = 0; j < items.length; j++) {
-            System.out.println(items[j]);
-        }
-    }
-
-    private static BankAccount findById(BankAccount[] items, Scanner scanner) {
-        int searchId = readInt(scanner, "Enter account ID: ");
-        BankAccount selected = null;
-
-        for (BankAccount item : items) {
-            if (item.getAccountId() == searchId) {
-                selected = item;
-                break;
-            }
-        }
-
-        if (selected == null) {
-            System.out.println("Object not found.");
-        }
-        return selected;
-    }
-
-    private static int readInt(Scanner scanner, String prompt) {
-        while (true) {
-            System.out.print(prompt);
-            if (scanner.hasNextInt()) {
-                int value = scanner.nextInt();
-                scanner.nextLine();
-                return value;
-            }
-            System.out.println("Invalid input. Please enter an integer.");
-            scanner.nextLine();
-        }
-    }
-
-    private static double readDouble(Scanner scanner, String prompt) {
-        while (true) {
-            System.out.print(prompt);
-            if (scanner.hasNextDouble()) {
-                double value = scanner.nextDouble();
-                scanner.nextLine();
-                return value;
-            }
-            System.out.println("Invalid input. Please enter a number.");
-            scanner.nextLine();
-        }
-    }
 }
-
