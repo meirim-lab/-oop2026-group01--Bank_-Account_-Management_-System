@@ -5,6 +5,7 @@ public class Main {
         BankAccount[] items = new BankAccount[3];
         items[0] = new BankAccount();
         items[0].setOwnerName("Sample A");
+        items[0].setWithdrawalLimit(5000);
         items[1] = new BankAccount("Sample B", 10000, 5000);
         items[2] = new BankAccount("Sample C", 10000, 5000);
 
@@ -31,6 +32,8 @@ public class Main {
             scanner.nextLine();
 
             if (choice >= 2 && choice <= 5) {
+                System.out.print("Enter account ID: ");
+
                 while (!scanner.hasNextInt()) {
                     System.out.println("Invalid input.");
                     scanner.nextLine();
@@ -52,6 +55,7 @@ public class Main {
 
                 switch (choice) {
                     case 2:
+                        System.out.print("Enter deposit amount: ");
                         while (!scanner.hasNextDouble()) {
                             System.out.println("Invalid input.");
                             scanner.nextLine();
@@ -66,6 +70,7 @@ public class Main {
                         break;
 
                     case 3:
+                        System.out.print("Enter withdrawal amount: ");
                         while (!scanner.hasNextDouble()) {
                             System.out.println("Invalid input.");
                             scanner.nextLine();
@@ -84,13 +89,29 @@ public class Main {
                         break;
 
                     case 5:
+                        System.out.print("Enter new withdrawal limit: ");
+
                         while (!scanner.hasNextDouble()) {
                             System.out.println("Invalid input.");
                             scanner.nextLine();
                         }
+
                         double newLimit = scanner.nextDouble();
                         scanner.nextLine();
+
+                        double oldLimit = selected.getWithdrawalLimit();
+
                         selected.setWithdrawalLimit(newLimit);
+
+                        if (newLimit > 0 && Double.isFinite(newLimit)) {
+                            System.out.println(
+                                    "Accepted; limit = " + selected.getWithdrawalLimit()
+                            );
+                        } else {
+                            System.out.println(
+                                    "Rejected; limit unchanged = " + oldLimit
+                            );
+                        }
                         break;
                 }
             } else if (choice == 1) {
